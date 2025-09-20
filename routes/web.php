@@ -7,10 +7,10 @@ use Inertia\Inertia;
 
 
 
-// Authentication Routes (Guest only)
+// Authentication Routes
 Route::middleware('guest')->group(function () {
-    Route::get('/login', function () {
-        return Inertia::render('Auth/Login');
+    Route::get('/', function () {
+        return Inertia::render('Login');
     })->name('login');
     
     Route::post('/login', [AuthController::class, 'login']);
@@ -27,13 +27,8 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 });
 
-// Invoice Management Routes (Authenticated users only)
+// Invoice Management 
 Route::middleware('auth')->group(function () {
-    // Dashboard - redirect to invoices
-    Route::get('/dashboard', function () {
-        return redirect()->route('invoices.index');
-    })->name('dashboard');
-
     // Invoice routes
     Route::get('/invoices', function () {
         $invoices = app(InvoiceController::class)->index();

@@ -74,7 +74,7 @@ export default {
   },
   methods: {
     submit() {
-      router.post('/login', this.form)
+      router.post('/', this.form)
     }
   }
 }
